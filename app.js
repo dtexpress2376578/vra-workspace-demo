@@ -17,7 +17,6 @@ const assignedNames=()=>[...new Set([...analysts,...records.map(r=>r['Assigned a
 const backLink=$('portfolio-link');
 if(location.pathname.includes('/assets/vra-demo/')){backLink.hidden=false;backLink.href='../../web-apps-product/';}
 function updateAnalystFilter(){const filter=$('analyst-filter'),selected=filter.value;filter.replaceChildren(new Option('All analysts',''));addOptions(filter,assignedNames());filter.value=assignedNames().includes(selected)?selected:'';}
-$('as-of').textContent=`As of ${today}`;
 function metric(label,value,detail,risk=false){return `<article class="metric${risk?' risk':''}"><span>${label}</span><strong>${value}</strong><small>${detail}</small></article>`;}
 function bar(label,num,den,secondary=false){const p=percent(num,den);return `<div class="bar-row"><span>${escape(label)}</span><div class="bar-track" role="meter" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="${Math.max(1,den)}" aria-valuenow="${num}"><span class="bar-fill${secondary?' evidence-fill':''}" style="width:${p??0}%"></span></div><span class="bar-number">${secondary?formatPercent(p):num}</span></div>`;}
 function renderOverview(){
