@@ -1,3 +1,4 @@
+import { validateQuestionnaire } from './questionnaire.js';
 import { headers, stages, riskRatings, vendorTiers, evidence } from './sample-data.js';
 const MAX_FILE = 5 * 1024 * 1024;
 const MAX_XML = 12 * 1024 * 1024;
@@ -48,7 +49,7 @@ export function validateRecord(row, label = 'Record') {
     if (!Number.isInteger(score) || score < 0 || score > 100) throw Error(`${label}: risk score must be a whole number from 0 to 100.`);
     record['Risk score']=String(score);
   }
-  return record;
+  return validateQuestionnaire(record,label,dateValue);
 }
 export function validateRows(rows) {
   if (rows.length < 2) throw Error('The tracker needs a header and at least one vendor.');

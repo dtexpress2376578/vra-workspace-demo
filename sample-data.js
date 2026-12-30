@@ -1,4 +1,5 @@
-export const headers = ['Vendor ID','Vendor','Service','Owner','Risk tier','Stage','Onboarded','Due','Completed','Part A','Part B','Insurance','COI','W-8','W-9','Risk score','Vendor tier','Assigned analyst','Assigned date','Stage updated'];
+import { questionnaireHeaders, demoQuestionnaire } from './questionnaire.js';
+export const headers = ['Vendor ID','Vendor','Service','Owner','Risk tier','Stage','Onboarded','Due','Completed','Part A','Part B','Insurance','COI','W-8','W-9','Risk score','Vendor tier','Assigned analyst','Assigned date','Stage updated',...questionnaireHeaders];
 export const stages = ['Onboarding','Assessment','Evidence review','Risk decision','Completed'];
 export const riskRatings = ['Critical','High','Moderate','Low'];
 export const vendorTiers = ['Tier 1','Tier 2','Tier 3','Tier 4'];
@@ -34,4 +35,4 @@ const assignments = [
  ['Tier 1','Casey Reed','2026-12-06','2026-12-18'],
  ['Tier 4','Taylor Brooks','2026-11-11','2026-11-25']
 ];
-export const sampleRows = rows.map((row,index)=>[...row,String(({Critical:92,High:76,Moderate:54,Low:24}[row[4]]) - index % 5),...assignments[index]]);
+export const sampleRows = rows.map((row,index)=>{const base=[...row,String(({Critical:92,High:76,Moderate:54,Low:24}[row[4]]) - index % 5),...assignments[index]];return [...base,...demoQuestionnaire(base,index)];});
